@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0">
     <title>Islamic Finance Pro | Executive Training Hub | الرقابة الشرعية</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-5e2ESR8Ycmos6g3gAKr1Jvwye8sW4U1u/cAKulfVJnkakCcMqhOudbtPnvJ+nbv7" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
      <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Tajawal:wght@400;500;700;800&display=swap');
         
@@ -5696,7 +5696,7 @@
     </div>
 
     <!-- ========== CARTE UNIQUE ========== -->
-    <div class="max-w-4xl mx-auto" id="simulationContainer">
+    <div class="max-w-4xl mx-auto" id="scenarioSimulationContainer">
         <div class="bg-white rounded-3xl shadow-2xl border border-[#D4AF37]/20 overflow-hidden transition-all duration-700" id="mainCard">
             
             <!-- ========== HEADER ========== -->
@@ -7913,7 +7913,7 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
                     <div class="w-24 h-1 bg-[#D4AF37] mx-auto my-3"></div>
                     <p class="text-[#8B7355]">شاهد كيف تتم محاولة التحايل على تحريم الربا في الواقع العملي</p>
                 </div>
-                <div class="simulation-container stage-intro-bg" id="simulationContainer">
+                <div class="simulation-container stage-intro-bg" id="inahSimulationContainer">
                     <div class="simulation-header">
                         <div class="simulation-title-area">
                             <div class="simulation-badge"><i class="fas fa-skull-crossbones"></i><span>محاكاة حية</span></div>
@@ -7962,13 +7962,6 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
         <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 animate-float-in"><div class="flex items-center gap-3"><i class="fas fa-tachometer-alt text-3xl text-[#B8860B]"></i><div><h1 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">لوحة القيادة</h1><p class="text-[#8B7355] text-sm">الوحدة الأولى: مدخل + تطور | استكشف الموضوعات التفاعلية</p></div></div><div class="flex gap-3"><button id="backToPortalFromDashboard1Btn" type="button" class="bg-[#FDF6E3] hover:bg-[#F5EDD5] text-[#B8860B] border border-[#D4AF37]/50 px-5 py-2 rounded-full transition flex items-center gap-2 font-semibold focus-ring text-sm"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button><span class="text-xs bg-[#FDF6E3] px-4 py-2 rounded-full border border-[#D4AF37]/40 shadow-sm text-[#8B6914]"><i class="fas fa-chalkboard-user ml-1"></i> تدريب معتمد</span></div></div>
         <div class="premium-card rounded-2xl p-6 md:p-8 mb-9 question-decoration shadow-md text-center animate-float-in" style="animation-delay: 0.2s;"><h2 class="text-3xl md:text-4xl font-black text-[#2C2416] shimmer-gold mb-2">اختر موضوعاً للاستكشاف</h2><p class="text-[#6B5A3E]">انقر على إحدى البطاقتين أدناه لعرض المحتوى التفاعلي المفصل.</p></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10"><button id="topicDifferenceBtnDash" type="button" class="dashboard-topic-card premium-card rounded-2xl overflow-hidden cursor-pointer focus-ring w-full text-start relative animate-float-in" style="animation-delay: 0.4s;"><div class="p-8 text-center relative min-h-[240px] flex flex-col items-center justify-center"><div class="text-6xl mb-4 text-[#B8860B]"><i class="fas fa-code-branch"></i></div><h3 class="text-2xl md:text-3xl font-black text-[#2C2416] mb-3">الفرق بين التمويل الإسلامي والتقليدي</h3><p class="text-[#8B7355] text-sm">تعرف على الفروق الجوهرية من حيث المبادئ، العقود، والضوابط.</p></div><div class="p-5 bg-[#FDF8ED] flex justify-between items-center text-[#B8860B] border-t border-[#D4AF37]/20"><span class="text-sm font-semibold"><i class="fas fa-play-circle ml-1"></i> استكشف</span><i class="fas fa-arrow-left"></i></div></button><button id="topicShariaBtnDash" type="button" class="dashboard-topic-card premium-card rounded-2xl overflow-hidden cursor-pointer focus-ring w-full text-start relative animate-float-in" style="animation-delay: 0.6s;"><div class="p-8 text-center relative min-h-[240px] flex flex-col items-center justify-center"><div class="text-6xl mb-4 text-[#2B6E3C]"><i class="fas fa-search"></i></div><h3 class="text-2xl md:text-3xl font-black text-[#2C2416] mb-3">الرقابة الشرعية</h3><p class="text-[#8B7355] text-sm">تعرف على آليات التدقيق الشرعي وهيئات الفتوى والمراجعة الداخلية.</p></div><div class="p-5 bg-[#FDF8ED] flex justify-between items-center text-[#B8860B] border-t border-[#D4AF37]/20"><span class="text-sm font-semibold"><i class="fas fa-play-circle ml-1"></i> استكشف</span><i class="fas fa-arrow-left"></i></div></button></div>
-    </div>
-
-    <!-- لوحة القيادة 2 (Dashboard MODULE 2) -->
-    <div id="dashboardScreen2" class="hidden transition-all duration-500">
-        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 animate-float-in"><div class="flex items-center gap-3"><i class="fas fa-tachometer-alt text-3xl text-[#2B6E3C]"></i><div><h1 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">لوحة القيادة</h1><p class="text-[#8B7355] text-sm">الوحدة الثانية: مبادئ المالية الإسلامية و ضوابطها</p></div></div><div class="flex gap-3"><button id="backToPortalFromDashboard2Btn" type="button" class="bg-[#FDF6E3] hover:bg-[#F5EDD5] text-[#B8860B] border border-[#D4AF37]/50 px-5 py-2 rounded-full transition flex items-center gap-2 font-semibold focus-ring text-sm"><i class="fas fa-arrow-right"></i> العودة للرئيسية</button><span class="text-xs bg-[#FDF6E3] px-4 py-2 rounded-full border border-[#D4AF37]/40 shadow-sm text-[#8B6914]"><i class="fas fa-chalkboard-user ml-1"></i> تدريب معتمد</span></div></div>
-        <div class="premium-card rounded-2xl p-6 md:p-8 mb-9 question-decoration shadow-md text-center animate-float-in" style="animation-delay: 0.2s;"><h2 class="text-3xl md:text-4xl font-black text-[#2C2416] shimmer-gold mb-2">اختر موضوعاً للاستكشاف</h2><p class="text-[#6B5A3E]">انقر على البطاقة أدناه لعرض المحتوى التدريبي حول أنواع الربا.</p></div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10"><button id="topicRibaBtn" type="button" class="dashboard-topic-card premium-card rounded-2xl overflow-hidden cursor-pointer focus-ring w-full text-start relative animate-float-in" style="animation-delay: 0.4s;"><div class="p-8 text-center relative min-h-[240px] flex flex-col items-center justify-center"><div class="text-6xl mb-4 text-[#B8860B]"><i class="fas fa-percent"></i></div><h3 class="text-2xl md:text-3xl font-black text-[#2C2416] mb-3">الربا</h3><p class="text-[#8B7355] text-sm">تعمق في فهم ربا النسيئة وربا البيوع بطريقة تعليمية مبسطة.</p></div><div class="p-5 bg-[#FDF8ED] flex justify-between items-center text-[#B8860B] border-t border-[#D4AF37]/20"><span class="text-sm font-semibold"><i class="fas fa-play-circle ml-1"></i> استكشف</span><i class="fas fa-arrow-left"></i></div></button></div>
     </div>
 
     <!-- ===================== MODAL QUIZ ===================== -->
