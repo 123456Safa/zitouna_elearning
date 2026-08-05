@@ -4309,7 +4309,7 @@
             <!-- Conteneur de l'image -->
             <div class="relative overflow-hidden bg-[#FDF8ED] p-4">
                 <img 
-                    src="C:\Users\mahdi.channoufi\OneDrive - ZitounaTamkeen\Bureau\Capture.jpg" 
+                    src="C:\Users\Lenovo\OneDrive\Documents\mayssa\zitouna_elearning\images\Capture.jpeg" 
                     alt="Description de l'image sur le riba" 
                     class="w-full h-auto max-h-[500px] object-contain rounded-lg mx-auto"
                 >
@@ -4806,7 +4806,7 @@
                           <!-- Conteneur de l'image -->
             <div class="relative overflow-hidden bg-[#FDF8ED] p-4">
                 <img 
-                    src="C:\Users\mahdi.channoufi\OneDrive - ZitounaTamkeen\Bureau\Capture.jpg" 
+                    src="C:\Users\Lenovo\OneDrive\Documents\mayssa\zitouna_elearning\images\Capture.jpeg" 
                     alt="Description de l'image sur le riba" 
                     class="w-full h-auto max-h-[500px] object-contain rounded-lg mx-auto"
                 >
@@ -8529,15 +8529,21 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
         if (quizTimer) clearInterval(quizTimer);
         
         quizTimer = setInterval(() => {
-            quizTimeLeft--;
-            updateTimerDisplay(quizType);
-            
-            if (quizTimeLeft <= 0) {
+            try {
+                quizTimeLeft--;
+                updateTimerDisplay(quizType);
+
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    quizTimer = null;
+                    if (quizType === 'unit1') submitQuizUnit1();
+                    else if (quizType === 'unit2') submitQuizUnit2();
+                    else if (quizType === 'gharar') submitQuizGharar();
+                }
+            } catch (err) {
+                console.error('Erreur du minuteur de quiz (' + quizType + '):', err);
                 clearInterval(quizTimer);
                 quizTimer = null;
-                if (quizType === 'unit1') submitQuizUnit1();
-                else if (quizType === 'unit2') submitQuizUnit2();
-                else if (quizType === 'gharar') submitQuizGharar();
             }
         }, 1000);
     }
@@ -8893,8 +8899,9 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
     function startQuizUnit1() { document.getElementById('quizStartScreenUnit1').classList.add('hidden'); document.getElementById('quizQuestionsScreenUnit1').classList.remove('hidden'); quizQuestionsUnit1 = selectRandomQuestions(quizQuestionsBankUnit1, 5); currentQuizUnit1 = 0; userAnswersUnit1 = new Array(quizQuestionsUnit1.length).fill(null); quizSubmittedUnit1 = false; renderQuizUnit1(); startQuizTimer(QUIZ_TIME_UNIT1 * quizQuestionsUnit1.length, 'unit1'); const modal = document.getElementById('quizModalUnit1'); if(modal) { const modalContent = modal.querySelector('.overflow-y-auto') || modal.querySelector('.modal-content') || modal.querySelector('div'); if(modalContent) modalContent.scrollTop = 0; } }
     function renderQuizUnit1() { const q = quizQuestionsUnit1[currentQuizUnit1], total = quizQuestionsUnit1.length; document.getElementById('quizQuestionTextUnit1').textContent = q.question; document.getElementById('quizProgressLabelUnit1').textContent = 'السؤال ' + (currentQuizUnit1 + 1) + ' من ' + total; const dotsContainer = document.getElementById('quizDotsContainerUnit1'); if(dotsContainer) { let dotsHTML = ''; for (let i = 0; i < total; i++) { if (i === currentQuizUnit1) dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#D4AF37]"></span>'; else if (userAnswersUnit1[i] !== null) dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#2B6E3C]/60"></span>'; else dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#D4AF37]/30"></span>'; } dotsContainer.innerHTML = dotsHTML; } const container = document.getElementById('quizOptionsContainerUnit1'); container.innerHTML = ''; const labels = ['أ', 'ب', 'ج', 'د']; q.options.forEach((opt, idx) => { const div = document.createElement('div'); let cls = 'quiz-option p-4 rounded-xl flex items-center gap-3 cursor-pointer'; if (userAnswersUnit1[currentQuizUnit1] === idx) cls += ' selected'; if (quizSubmittedUnit1) { if (idx === q.correct) cls += ' correct'; else if (userAnswersUnit1[currentQuizUnit1] === idx && idx !== q.correct) cls += ' incorrect'; } div.className = cls; div.innerHTML = '<span class="w-8 h-8 rounded-full bg-[#FDF6E3] flex items-center justify-center font-bold text-[#B8860B] flex-shrink-0">' + labels[idx] + '</span><span class="text-[#5C4A2A]">' + opt + '</span>'; if (!quizSubmittedUnit1) div.addEventListener('click', function() { userAnswersUnit1[currentQuizUnit1] = idx; renderQuizUnit1(); }); container.appendChild(div); }); document.getElementById('prevQuestionUnit1Btn').disabled = currentQuizUnit1 === 0; const allAnswered = userAnswersUnit1.every(a => a !== null); if (currentQuizUnit1 === total - 1 && allAnswered) { document.getElementById('nextQuestionUnit1Btn').classList.add('hidden'); document.getElementById('submitQuizUnit1Btn').classList.remove('hidden'); } else { document.getElementById('nextQuestionUnit1Btn').classList.remove('hidden'); document.getElementById('submitQuizUnit1Btn').classList.add('hidden'); document.getElementById('nextQuestionUnit1Btn').disabled = currentQuizUnit1 === total - 1; } }
     
-    function submitQuizUnit1() { 
-        stopQuizTimer(); quizSubmittedUnit1 = true; renderQuizUnit1(); 
+    function submitQuizUnit1() {
+      try {
+        stopQuizTimer(); quizSubmittedUnit1 = true; renderQuizUnit1();
         let correct = 0; userAnswersUnit1.forEach((a, i) => { if (a === quizQuestionsUnit1[i].correct) correct++; }); 
         const total = quizQuestionsUnit1.length; const percent = Math.round((correct / total) * 100);
         document.getElementById('quizQuestionsScreenUnit1').classList.add('hidden'); 
@@ -8960,6 +8967,13 @@ if (percent >= 100) {
         const feedbackContainer = document.getElementById('quizFeedbackContainerUnit1');
         if(feedbackContainer) { let feedbackHTML = '<h4 class="font-bold text-[#8B6914] mb-3 text-right">تفاصيل الإجابات:</h4>'; for (let i = 0; i < total; i++) { const q = quizQuestionsUnit1[i]; const userAnswer = userAnswersUnit1[i]; const isCorrect = userAnswer === q.correct; const userAnswerText = userAnswer !== null ? q.options[userAnswer] : 'لم تجب'; feedbackHTML += '<div class="mb-3 pb-3 border-b border-[#D4AF37]/20 last:border-b-0"><p class="text-sm font-semibold text-[#2C2416] text-right">' + (isCorrect ? '<i class="fas fa-check-circle text-[#2B6E3C] ml-1"></i>' : '<i class="fas fa-times-circle text-red-500 ml-1"></i>') + ' السؤال ' + (i + 1) + ': ' + q.question + '</p><p class="text-xs text-[#5C4A2A] mt-1 text-right mr-6"><span class="text-[#8B6914] font-semibold">إجابتك:</span> ' + userAnswerText + ' | <span class="text-[#2B6E3C] font-semibold">الإجابة الصحيحة:</span> ' + q.options[q.correct] + '</p><p class="text-xs text-[#5C4A2A] mt-1 text-right mr-6">' + q.feedback + '</p></div>'; } feedbackContainer.innerHTML = feedbackHTML; }
         const modal = document.getElementById('quizModalUnit1'); if(modal) { const modalContent = modal.querySelector('.overflow-y-auto') || modal.querySelector('.modal-content') || modal.querySelector('div'); if(modalContent) setTimeout(() => { modalContent.scrollTop = 0; }, 100); }
+      } catch (err) {
+        console.error('Erreur lors de la soumission du quiz Unité 1:', err);
+        stopQuizTimer();
+        const modal = document.getElementById('quizModalUnit1'); if (modal) modal.classList.add('hidden');
+        const entrance = document.getElementById('moduleEntranceScreen'); if (entrance) entrance.classList.remove('hidden');
+        currentStep = 5; updateStepDisplay(); scrollToTop();
+      }
     }
     function closeQuizUnit1() { stopQuizTimer(); document.getElementById('quizModalUnit1').classList.add('hidden'); document.getElementById('moduleEntranceScreen').classList.remove('hidden'); currentStep = 5; updateStepDisplay(); scrollToTop(); }
 
@@ -8968,8 +8982,9 @@ if (percent >= 100) {
     function startQuizUnit2() { document.getElementById('quizStartScreenUnit2').classList.add('hidden'); document.getElementById('quizQuestionsScreenUnit2').classList.remove('hidden'); quizQuestionsUnit2 = selectRandomQuestions(quizQuestionsBankUnit2, 10); currentQuizUnit2 = 0; userAnswersUnit2 = new Array(quizQuestionsUnit2.length).fill(null); quizSubmittedUnit2 = false; renderQuizUnit2(); startQuizTimer(QUIZ_TIME_UNIT2 * quizQuestionsUnit2.length, 'unit2'); const modal = document.getElementById('quizModalUnit2'); if(modal) { const modalContent = modal.querySelector('.overflow-y-auto') || modal.querySelector('.modal-content') || modal.querySelector('div'); if(modalContent) modalContent.scrollTop = 0; } }
     function renderQuizUnit2() { const q = quizQuestionsUnit2[currentQuizUnit2], total = quizQuestionsUnit2.length; document.getElementById('quizQuestionTextUnit2').textContent = q.question; document.getElementById('quizProgressLabelUnit2').textContent = 'السؤال ' + (currentQuizUnit2 + 1) + ' من ' + total; const dotsContainer = document.getElementById('quizDotsContainerUnit2'); if(dotsContainer) { let dotsHTML = ''; for (let i = 0; i < total; i++) { if (i === currentQuizUnit2) dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#D4AF37]"></span>'; else if (userAnswersUnit2[i] !== null) dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#2B6E3C]/60"></span>'; else dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#D4AF37]/30"></span>'; } dotsContainer.innerHTML = dotsHTML; } const container = document.getElementById('quizOptionsContainerUnit2'); container.innerHTML = ''; const labels = ['أ', 'ب', 'ج', 'د']; q.options.forEach((opt, idx) => { const div = document.createElement('div'); let cls = 'quiz-option p-4 rounded-xl flex items-center gap-3 cursor-pointer'; if (userAnswersUnit2[currentQuizUnit2] === idx) cls += ' selected'; if (quizSubmittedUnit2) { if (idx === q.correct) cls += ' correct'; else if (userAnswersUnit2[currentQuizUnit2] === idx && idx !== q.correct) cls += ' incorrect'; } div.className = cls; div.innerHTML = '<span class="w-8 h-8 rounded-full bg-[#FDF6E3] flex items-center justify-center font-bold text-[#B8860B] flex-shrink-0">' + labels[idx] + '</span><span class="text-[#5C4A2A]">' + opt + '</span>'; if (!quizSubmittedUnit2) div.addEventListener('click', function() { userAnswersUnit2[currentQuizUnit2] = idx; renderQuizUnit2(); }); container.appendChild(div); }); document.getElementById('prevQuestionUnit2Btn').disabled = currentQuizUnit2 === 0; const allAnswered = userAnswersUnit2.every(a => a !== null); if (currentQuizUnit2 === total - 1 && allAnswered) { document.getElementById('nextQuestionUnit2Btn').classList.add('hidden'); document.getElementById('submitQuizUnit2Btn').classList.remove('hidden'); } else { document.getElementById('nextQuestionUnit2Btn').classList.remove('hidden'); document.getElementById('submitQuizUnit2Btn').classList.add('hidden'); document.getElementById('nextQuestionUnit2Btn').disabled = currentQuizUnit2 === total - 1; } }
     
-    function submitQuizUnit2() { 
-        stopQuizTimer(); quizSubmittedUnit2 = true; renderQuizUnit2(); 
+    function submitQuizUnit2() {
+      try {
+        stopQuizTimer(); quizSubmittedUnit2 = true; renderQuizUnit2();
         let correct = 0; userAnswersUnit2.forEach((a, i) => { if (a === quizQuestionsUnit2[i].correct) correct++; }); 
         const total = quizQuestionsUnit2.length; const percent = Math.round((correct / total) * 100);
         document.getElementById('quizQuestionsScreenUnit2').classList.add('hidden'); 
@@ -9019,6 +9034,13 @@ if (percent >= 100) {
         const feedbackContainer = document.getElementById('quizFeedbackContainerUnit2');
         if(feedbackContainer) { let feedbackHTML = '<h4 class="font-bold text-[#8B6914] mb-3 text-right">تفاصيل الإجابات:</h4>'; for (let i = 0; i < total; i++) { const q = quizQuestionsUnit2[i]; const userAnswer = userAnswersUnit2[i]; const isCorrect = userAnswer === q.correct; const userAnswerText = userAnswer !== null ? q.options[userAnswer] : 'لم تجب'; feedbackHTML += '<div class="mb-3 pb-3 border-b border-[#D4AF37]/20 last:border-b-0"><p class="text-sm font-semibold text-[#2C2416] text-right">' + (isCorrect ? '<i class="fas fa-check-circle text-[#2B6E3C] ml-1"></i>' : '<i class="fas fa-times-circle text-red-500 ml-1"></i>') + ' السؤال ' + (i + 1) + ': ' + q.question + '</p><p class="text-xs text-[#5C4A2A] mt-1 text-right mr-6"><span class="text-[#8B6914] font-semibold">إجابتك:</span> ' + userAnswerText + ' | <span class="text-[#2B6E3C] font-semibold">الإجابة الصحيحة:</span> ' + q.options[q.correct] + '</p><p class="text-xs text-[#5C4A2A] mt-1 text-right mr-6">' + q.feedback + '</p></div>'; } feedbackContainer.innerHTML = feedbackHTML; }
         const modal = document.getElementById('quizModalUnit2'); if(modal) { const modalContent = modal.querySelector('.overflow-y-auto') || modal.querySelector('.modal-content') || modal.querySelector('div'); if(modalContent) setTimeout(() => { modalContent.scrollTop = 0; }, 100); }
+      } catch (err) {
+        console.error('Erreur lors de la soumission du quiz Unité 2:', err);
+        stopQuizTimer();
+        const modal = document.getElementById('quizModalUnit2'); if (modal) modal.classList.add('hidden');
+        const ribaScreen = document.getElementById('moduleRibaTrainingScreen'); if (ribaScreen) ribaScreen.classList.remove('hidden');
+        ribaCurrentStep = 6; updateRibaStepDisplay(); scrollToTop();
+      }
     }
     function closeQuizUnit2() { stopQuizTimer(); document.getElementById('quizModalUnit2').classList.add('hidden'); document.getElementById('moduleRibaTrainingScreen').classList.remove('hidden'); ribaCurrentStep = 6; updateRibaStepDisplay(); scrollToTop(); }
 
@@ -9027,8 +9049,9 @@ if (percent >= 100) {
     function startQuizGharar() { document.getElementById('quizStartScreenGharar').classList.add('hidden'); document.getElementById('quizQuestionsScreenGharar').classList.remove('hidden'); quizQuestionsGharar = selectRandomQuestions(quizQuestionsBankGharar, 10); currentQuizGharar = 0; userAnswersGharar = new Array(quizQuestionsGharar.length).fill(null); quizSubmittedGharar = false; renderQuizGharar(); startQuizTimer(QUIZ_TIME_GHARAR * quizQuestionsGharar.length, 'gharar'); const modal = document.getElementById('quizModalGharar'); if(modal) { const modalContent = modal.querySelector('.overflow-y-auto') || modal.querySelector('.modal-content') || modal.querySelector('div'); if(modalContent) modalContent.scrollTop = 0; } }
     function renderQuizGharar() { const q = quizQuestionsGharar[currentQuizGharar], total = quizQuestionsGharar.length; document.getElementById('quizQuestionTextGharar').textContent = q.question; document.getElementById('quizProgressLabelGharar').textContent = 'السؤال ' + (currentQuizGharar + 1) + ' من ' + total; const dotsContainer = document.getElementById('quizDotsContainerGharar'); if(dotsContainer) { let dotsHTML = ''; for (let i = 0; i < total; i++) { if (i === currentQuizGharar) dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#D4AF37]"></span>'; else if (userAnswersGharar[i] !== null) dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#2B6E3C]/60"></span>'; else dotsHTML += '<span class="w-3 h-3 rounded-full bg-[#D4AF37]/30"></span>'; } dotsContainer.innerHTML = dotsHTML; } const container = document.getElementById('quizOptionsContainerGharar'); container.innerHTML = ''; const labels = ['أ', 'ب', 'ج', 'د']; q.options.forEach((opt, idx) => { const div = document.createElement('div'); let cls = 'quiz-option p-4 rounded-xl flex items-center gap-3 cursor-pointer'; if (userAnswersGharar[currentQuizGharar] === idx) cls += ' selected'; if (quizSubmittedGharar) { if (idx === q.correct) cls += ' correct'; else if (userAnswersGharar[currentQuizGharar] === idx && idx !== q.correct) cls += ' incorrect'; } div.className = cls; div.innerHTML = '<span class="w-8 h-8 rounded-full bg-[#FDF6E3] flex items-center justify-center font-bold text-[#B8860B] flex-shrink-0">' + labels[idx] + '</span><span class="text-[#5C4A2A]">' + opt + '</span>'; if (!quizSubmittedGharar) div.addEventListener('click', function() { userAnswersGharar[currentQuizGharar] = idx; renderQuizGharar(); }); container.appendChild(div); }); document.getElementById('prevQuestionGhararBtn').disabled = currentQuizGharar === 0; const allAnswered = userAnswersGharar.every(a => a !== null); if (currentQuizGharar === total - 1 && allAnswered) { document.getElementById('nextQuestionGhararBtn').classList.add('hidden'); document.getElementById('submitQuizGhararBtn').classList.remove('hidden'); } else { document.getElementById('nextQuestionGhararBtn').classList.remove('hidden'); document.getElementById('submitQuizGhararBtn').classList.add('hidden'); document.getElementById('nextQuestionGhararBtn').disabled = currentQuizGharar === total - 1; } }
     
-    function submitQuizGharar() { 
-        stopQuizTimer(); quizSubmittedGharar = true; renderQuizGharar(); 
+    function submitQuizGharar() {
+      try {
+        stopQuizTimer(); quizSubmittedGharar = true; renderQuizGharar();
         let correct = 0; userAnswersGharar.forEach((ans, i) => { if (ans === quizQuestionsGharar[i].correct) correct++; }); 
         const total = quizQuestionsGharar.length; const percent = Math.round((correct / total) * 100);
         document.getElementById('quizQuestionsScreenGharar').classList.add('hidden'); 
@@ -9078,6 +9101,13 @@ if (percent >= 100) {
         const feedbackContainer = document.getElementById('quizFeedbackContainerGharar');
         if(feedbackContainer) { let feedbackHTML = '<h4 class="font-bold text-[#8B6914] mb-3 text-right">تفاصيل الإجابات:</h4>'; for (let i = 0; i < total; i++) { const q = quizQuestionsGharar[i]; const userAnswer = userAnswersGharar[i]; const isCorrect = userAnswer === q.correct; const userAnswerText = userAnswer !== null ? q.options[userAnswer] : 'لم تجب'; feedbackHTML += '<div class="mb-3 pb-3 border-b border-[#D4AF37]/20 last:border-b-0"><p class="text-sm font-semibold text-[#2C2416] text-right">' + (isCorrect ? '<i class="fas fa-check-circle text-[#2B6E3C] ml-1"></i>' : '<i class="fas fa-times-circle text-red-500 ml-1"></i>') + ' السؤال ' + (i + 1) + ': ' + q.question + '</p><p class="text-xs text-[#5C4A2A] mt-1 text-right mr-6"><span class="text-[#8B6914] font-semibold">إجابتك:</span> ' + userAnswerText + ' | <span class="text-[#2B6E3C] font-semibold">الإجابة الصحيحة:</span> ' + q.options[q.correct] + '</p><p class="text-xs text-[#5C4A2A] mt-1 text-right mr-6">' + (q.feedback || 'لا يوجد شرح إضافي') + '</p></div>'; } feedbackContainer.innerHTML = feedbackHTML; }
         const modal = document.getElementById('quizModalGharar'); if(modal) { const modalContent = modal.querySelector('.overflow-y-auto') || modal.querySelector('.modal-content') || modal.querySelector('div'); if(modalContent) setTimeout(() => { modalContent.scrollTop = 0; }, 100); }
+      } catch (err) {
+        console.error('Erreur lors de la soumission du quiz Gharar:', err);
+        stopQuizTimer();
+        const modal = document.getElementById('quizModalGharar'); if (modal) modal.classList.add('hidden');
+        const ghararScreen = document.getElementById('moduleGhararTrainingScreen'); if (ghararScreen) ghararScreen.classList.remove('hidden');
+        ghararCurrentStep = ghararTotalSteps; updateGhararStepDisplay(); scrollToTop();
+      }
     }
     function closeQuizGharar() { stopQuizTimer(); document.getElementById('quizModalGharar').classList.add('hidden'); document.getElementById('moduleGhararTrainingScreen').classList.remove('hidden'); ghararCurrentStep = ghararTotalSteps; updateGhararStepDisplay(); scrollToTop(); }
 
