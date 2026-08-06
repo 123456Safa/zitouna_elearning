@@ -1,0 +1,88 @@
+
+    /* ⭐⭐⭐ STYLE ORIGINAL CONSERVÉ ⭐⭐⭐ */
+    
+    /* Animation d'apparition de la modale */
+    @keyframes modalFadeIn {
+        from { opacity:0; transform: scale(0.92) translateY(-30px); }
+        to { opacity:1; transform: scale(1) translateY(0); }
+    }
+    
+    /* Animation de vibration horizontale */
+    @keyframes shake {
+        0% {
+            transform: translateX(0);
+        }
+        10% {
+            transform: translateX(-6px);
+        }
+        20% {
+            transform: translateX(6px);
+        }
+        30% {
+            transform: translateX(-6px);
+        }
+        40% {
+            transform: translateX(6px);
+        }
+        50% {
+            transform: translateX(-4px);
+        }
+        60% {
+            transform: translateX(4px);
+        }
+        70% {
+            transform: translateX(-2px);
+        }
+        80% {
+            transform: translateX(2px);
+        }
+        90% {
+            transform: translateX(-1px);
+        }
+        100% {
+            transform: translateX(0);
+        }
+    }
+    
+    .animate-shake {
+        animation: shake 1.5s ease-in-out infinite;
+    }
+    
+    /* Style de l'ampoule - ÉTAPE 1 SEULEMENT */
+#ribaAyahLamp.lamp-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #FFEBEE, #FFCDD2);  /* Fond légèrement rosé */
+    border: 3px solid #C62828;  /* Bordure rouge foncé */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+#ribaAyahLamp.lamp-icon:hover {
+    background: linear-gradient(135deg, #FFE082, #FFD54F);
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+}
+
+#ribaAyahLamp.lamp-icon i {
+    color: #C62828;  /* Icône rouge foncé */
+    font-size: 22px;
+    transition: all 0.3s ease;
+}
+
+#ribaAyahLamp.lamp-icon:hover i {
+    color: #C62828;
+    animation: pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}

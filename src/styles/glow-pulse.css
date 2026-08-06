@@ -1,0 +1,19 @@
+
+    /* Animations personnalisées */
+    @keyframes glowPulse {
+        0%, 100% { box-shadow: 0 0 5px rgba(212, 168, 67, 0.3); }
+        50% { box-shadow: 0 0 20px rgba(212, 168, 67, 0.8), 0 0 40px rgba(139, 105, 20, 0.4); }
+    }
+    
+    @keyframes innerPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+    }
+    
+    .circle-glow {
+        animation: glowPulse 2s infinite;
+    }
+    
+    .inner-pulse {
+        animation: innerPulse 2s ease-in-out infinite;
+    }
