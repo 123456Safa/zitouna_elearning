@@ -9,8 +9,8 @@ const ROOT = __dirname;
 const SRC_DIR = path.join(ROOT, 'src');
 const OUT_FILE = path.join(ROOT, 'Task2.1.html');
 
-const styleNames = ['base.css', 'modal-fade.css', 'shake-animation.css', 'glow-pulse.css'];
-const scriptNames = ['shubha-modal.js', 'click-badge.js', 'app.js'];
+const styleNames = ['base.css', 'modal-fade.css', 'shake-animation.css', 'glow-pulse.css', 'intro-screen.css'];
+const scriptNames = ['shubha-modal.js', 'click-badge.js', 'intro-screen.js', 'app.js'];
 
 let output = fs.readFileSync(path.join(SRC_DIR, 'template.html'), 'utf-8');
 

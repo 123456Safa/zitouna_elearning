@@ -780,7 +780,5 @@ if (percent >= 100) {
     updateRibaStepDisplay();
     updateGhararStepDisplay();
     resetSimulation();
-    
-    console.log('✅ Code complet - Progression conditionnelle des quiz');
-    
+
 })();
