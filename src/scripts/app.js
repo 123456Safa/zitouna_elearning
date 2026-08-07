@@ -291,7 +291,7 @@
     // ==========================================
     // NAVIGATION PRINCIPALE
     // ==========================================
-    function showHomePage() { hideAllScreens(); if(homePageScreen) homePageScreen.classList.remove('hidden'); scrollToTop(); }
+    function showHomePage() { hideAllScreens(); if(homePageScreen) { homePageScreen.classList.remove('hidden'); homePageScreen.scrollTop = 0; } scrollToTop(); }
     function showPortal() { hideAllScreens(); if(portal) portal.classList.remove('hidden'); currentCarouselIndex = 0; updateCarousel(); scrollToTop(); }
     function showDashboard1() { hideAllScreens(); if(dashboardScreen1) dashboardScreen1.classList.remove('hidden'); scrollToTop(); }
     function showDashboard2() { hideAllScreens(); if(dashboardScreen2) dashboardScreen2.classList.remove('hidden'); scrollToTop(); }
