@@ -3714,9 +3714,10 @@
     flex-direction: column;
 }
 .home-nav-bar {
-    flex: 0 0 auto;
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 10;
     background: linear-gradient(145deg, #FFFDF5 0%, #FDF7E8 100%);
     display: flex;
@@ -3811,7 +3812,7 @@
 }
 .home-hero-logo {
     width: 380px;
-    margin: 1.5rem auto -1.5rem;
+    margin: 3rem auto -1.5rem;
     filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
 }
 .home-hero-title {
