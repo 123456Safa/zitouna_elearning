@@ -668,7 +668,8 @@ if (percent >= 100) {
     // ==========================================
     // PAGE D'ACCUEIL - FONDU ENCHAINÉ DES ARRIERE-PLANS
     // ==========================================
-    let homeBgLayers = [], homeBgIndex = 0;
+    let homeBgLayers = [], homeBgIndex = 0, homeBgAutoplayTimer = null;
+    const HOME_BG_AUTOPLAY_INTERVAL = 6000;
     function setHomeBgIndex(newIndex) {
         if (!homeBgLayers.length) return;
         homeBgLayers[homeBgIndex].classList.remove('active');
@@ -677,9 +678,18 @@ if (percent >= 100) {
     }
     function initHomeBg() {
         homeBgLayers = Array.from(document.querySelectorAll('#homePageScreen .home-bg-layer'));
+        startHomeBgAutoplay();
     }
     function homeBgNext() { setHomeBgIndex(homeBgIndex + 1); }
     function homeBgPrev() { setHomeBgIndex(homeBgIndex - 1); }
+    function startHomeBgAutoplay() {
+        stopHomeBgAutoplay();
+        if (homeBgLayers.length < 2) return;
+        homeBgAutoplayTimer = setInterval(homeBgNext, HOME_BG_AUTOPLAY_INTERVAL);
+    }
+    function stopHomeBgAutoplay() {
+        if (homeBgAutoplayTimer) { clearInterval(homeBgAutoplayTimer); homeBgAutoplayTimer = null; }
+    }
 
     function initHomeNavScroll() {
         const screen = document.getElementById('homePageScreen');
@@ -708,7 +718,8 @@ if (percent >= 100) {
     function initEventListeners() {
         function $(id, ev, fn) { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); }
         $('homeStartTrainingBtn', 'click', showPortal); $('homeLearnMoreBtn', 'click', showPortal);
-        $('homeBgPrevBtn', 'click', homeBgPrev); $('homeBgNextBtn', 'click', homeBgNext);
+        $('homeBgPrevBtn', 'click', () => { homeBgPrev(); startHomeBgAutoplay(); });
+        $('homeBgNextBtn', 'click', () => { homeBgNext(); startHomeBgAutoplay(); });
         $('moduleEntranceBtn', 'click', showModuleEntrance); $('modulePrinciplesBtn', 'click', showDashboard2);
         $('scenariosBtn', 'click', showScenariosModule); $('backFromScenariosBtn', 'click', showDashboard2);
         $('backFromModuleBtn', 'click', showPortal); $('backToPortalFromDashboard1Btn', 'click', showPortal);

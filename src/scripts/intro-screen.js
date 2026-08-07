@@ -21,14 +21,16 @@
             }
         }
 
+        var dismissed = false;
         function dismissIntro() {
-            if (introEl.classList.contains('intro-exit')) return;
+            if (dismissed) return;
+            dismissed = true;
             introEl.classList.add('intro-exit');
             setTimeout(function () {
                 introEl.classList.add('hidden');
-            }, 850);
+            }, 450);
         }
 
-        setTimeout(dismissIntro, 2900);
+        setTimeout(dismissIntro, 3900);
         introEl.addEventListener('click', dismissIntro);
     })();
