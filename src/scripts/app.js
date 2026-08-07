@@ -681,6 +681,21 @@ if (percent >= 100) {
     function homeBgNext() { setHomeBgIndex(homeBgIndex + 1); }
     function homeBgPrev() { setHomeBgIndex(homeBgIndex - 1); }
 
+    function initHomeNavScroll() {
+        const screen = document.getElementById('homePageScreen');
+        const nav = screen ? screen.querySelector('.home-nav-bar') : null;
+        if (!screen || !nav) return;
+        let ticking = false;
+        screen.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                nav.classList.toggle('is-scrolled', screen.scrollTop > 30);
+                ticking = false;
+            });
+        }, { passive: true });
+    }
+
     // ==========================================
     // FAQ
     // ==========================================
@@ -793,6 +808,7 @@ if (percent >= 100) {
     cacheDomReferences();
     initEventListeners();
     initHomeBg();
+    initHomeNavScroll();
     reattachFaqEvents();
     reattachEvidenceTabs();
     reattachTransitionChoice();
