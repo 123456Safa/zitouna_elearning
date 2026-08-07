@@ -239,7 +239,7 @@
     // ==========================================
     // RÉFÉRENCES DOM
     // ==========================================
-    let portal, moduleEntranceScreen, moduleRibaTrainingScreen, transitionMoneyExchangeScreen;
+    let homePageScreen, portal, moduleEntranceScreen, moduleRibaTrainingScreen, transitionMoneyExchangeScreen;
     let dashboardScreen1, dashboardScreen2, moduleGhararTrainingScreen;
     let topicDifferenceScreen, topicShariaScreen, topicFaqScreen, topicRibaBeyouScreen, topicBayAlInahScreen;
     let quizModalUnit1, quizModalUnit2, quizModalGharar;
@@ -249,6 +249,7 @@
     let scenariosModule;
 
     function cacheDomReferences() {
+        homePageScreen = document.getElementById('homePageScreen');
         portal = document.getElementById('portalScreen');
         moduleEntranceScreen = document.getElementById('moduleEntranceScreen');
         moduleRibaTrainingScreen = document.getElementById('moduleRibaTrainingScreen');
@@ -280,7 +281,7 @@
     }
 
     function hideAllScreens() {
-        const screens = ['portalScreen', 'moduleEntranceScreen', 'moduleRibaTrainingScreen', 'transitionMoneyExchangeScreen', 'dashboardScreen1', 'dashboardScreen2', 'moduleGhararTrainingScreen', 'topicDifferenceScreen', 'topicShariaScreen', 'topicFaqScreen', 'topicRibaBeyouScreen', 'topicBayAlInahScreen', 'quizModalUnit1', 'quizModalUnit2', 'quizModalGharar', 'ribaDefModal', 'ribaTypesModal', 'ribaNaseeahModal', 'ghararDefModal', 'ghararTypesModal', 'ghararMeaningModal', 'insuranceWarningModal', 'faqModal', 'lightboxOverlay', 'illaExplanationModal', 'loanModal', 'exchangeModal', 'scenariosModule'];
+        const screens = ['homePageScreen', 'portalScreen', 'moduleEntranceScreen', 'moduleRibaTrainingScreen', 'transitionMoneyExchangeScreen', 'dashboardScreen1', 'dashboardScreen2', 'moduleGhararTrainingScreen', 'topicDifferenceScreen', 'topicShariaScreen', 'topicFaqScreen', 'topicRibaBeyouScreen', 'topicBayAlInahScreen', 'quizModalUnit1', 'quizModalUnit2', 'quizModalGharar', 'ribaDefModal', 'ribaTypesModal', 'ribaNaseeahModal', 'ghararDefModal', 'ghararTypesModal', 'ghararMeaningModal', 'insuranceWarningModal', 'faqModal', 'lightboxOverlay', 'illaExplanationModal', 'loanModal', 'exchangeModal', 'scenariosModule'];
         screens.forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('hidden'); });
         document.body.style.overflow = '';
     }
@@ -290,6 +291,7 @@
     // ==========================================
     // NAVIGATION PRINCIPALE
     // ==========================================
+    function showHomePage() { hideAllScreens(); if(homePageScreen) homePageScreen.classList.remove('hidden'); scrollToTop(); }
     function showPortal() { hideAllScreens(); if(portal) portal.classList.remove('hidden'); currentCarouselIndex = 0; updateCarousel(); scrollToTop(); }
     function showDashboard1() { hideAllScreens(); if(dashboardScreen1) dashboardScreen1.classList.remove('hidden'); scrollToTop(); }
     function showDashboard2() { hideAllScreens(); if(dashboardScreen2) dashboardScreen2.classList.remove('hidden'); scrollToTop(); }
@@ -664,6 +666,22 @@ if (percent >= 100) {
     function launchConfetti() { const canvas = document.getElementById('confettiCanvas'); if(!canvas) return; const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; canvas.classList.remove('hidden'); const particles = []; const colors = ['#D4AF37','#10b981','#3b82f6','#8b5cf6','#ef4444','#f59e0b','#ec4899']; for (let i = 0; i < 100; i++) particles.push({ x: Math.random()*canvas.width, y: -20, w: Math.random()*8+4, h: Math.random()*6+3, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*5, vy: Math.random()*3+2, rot: Math.random()*360, rv: (Math.random()-0.5)*10 }); let frame = 0; function anim() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.rot += p.rv; p.vy += 0.06; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }); frame++; if (frame < 90) requestAnimationFrame(anim); else canvas.classList.add('hidden'); } anim(); }
 
     // ==========================================
+    // PAGE D'ACCUEIL - FONDU ENCHAINÉ DES ARRIERE-PLANS
+    // ==========================================
+    let homeBgLayers = [], homeBgIndex = 0;
+    function setHomeBgIndex(newIndex) {
+        if (!homeBgLayers.length) return;
+        homeBgLayers[homeBgIndex].classList.remove('active');
+        homeBgIndex = (newIndex + homeBgLayers.length) % homeBgLayers.length;
+        homeBgLayers[homeBgIndex].classList.add('active');
+    }
+    function initHomeBg() {
+        homeBgLayers = Array.from(document.querySelectorAll('#homePageScreen .home-bg-layer'));
+    }
+    function homeBgNext() { setHomeBgIndex(homeBgIndex + 1); }
+    function homeBgPrev() { setHomeBgIndex(homeBgIndex - 1); }
+
+    // ==========================================
     // FAQ
     // ==========================================
     function reattachFaqEvents() { document.querySelectorAll('.faq-question-trigger').forEach(t => { t.removeEventListener('click', handleFaq); t.addEventListener('click', handleFaq); }); }
@@ -674,6 +692,8 @@ if (percent >= 100) {
     // ==========================================
     function initEventListeners() {
         function $(id, ev, fn) { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); }
+        $('homeStartTrainingBtn', 'click', showPortal); $('homeLearnMoreBtn', 'click', showPortal);
+        $('homeBgPrevBtn', 'click', homeBgPrev); $('homeBgNextBtn', 'click', homeBgNext);
         $('moduleEntranceBtn', 'click', showModuleEntrance); $('modulePrinciplesBtn', 'click', showDashboard2);
         $('scenariosBtn', 'click', showScenariosModule); $('backFromScenariosBtn', 'click', showDashboard2);
         $('backFromModuleBtn', 'click', showPortal); $('backToPortalFromDashboard1Btn', 'click', showPortal);
@@ -772,6 +792,7 @@ if (percent >= 100) {
     // ==========================================
     cacheDomReferences();
     initEventListeners();
+    initHomeBg();
     reattachFaqEvents();
     reattachEvidenceTabs();
     reattachTransitionChoice();

@@ -27,8 +27,39 @@
 
 <main class="max-w-[1440px] mx-auto relative z-10">
 
+    <!-- ==================== PAGE D'ACCUEIL (HOME) ==================== -->
+    <style>__INCLUDE:styles/home-page.css__</style>
+    <section id="homePageScreen">
+        <div class="home-nav-bar">
+            <img src="images/logo.png" alt="Tanwir" class="home-nav-logo">
+            <div class="home-nav-links">
+                <span class="home-nav-link">الاستقبال</span>
+                <span class="home-nav-link">التدريب</span>
+                <span class="home-nav-link">التلاخيص</span>
+                <span class="home-nav-link">الاختبارات</span>
+                <span class="home-nav-link">المقاطع</span>
+            </div>
+        </div>
+        <div class="home-hero-body">
+            <div class="home-bg-layer home-bg-1 active"></div>
+            <div class="home-bg-layer home-bg-2"></div>
+            <button id="homeBgPrevBtn" type="button" class="home-bg-arrow home-bg-arrow-prev" aria-label="الصورة السابقة"><i class="fas fa-chevron-left"></i></button>
+            <button id="homeBgNextBtn" type="button" class="home-bg-arrow home-bg-arrow-next" aria-label="الصورة التالية"><i class="fas fa-chevron-right"></i></button>
+            <div class="home-hero-content">
+                <img src="images/logo_tanwir.png" alt="Tanwir" class="home-hero-logo">
+                <h1 class="home-hero-title">أهلاً بك في <span>Tanwir</span></h1>
+                <p class="home-hero-subtitle">منصتك التدريبية لاكتساب أساسيات المالية الإسلامية بأسلوب تفاعلي مبسّط</p>
+                <p class="home-hero-tagline">الدورة التدريبية التي تُضيء معارفك في المالية الإسلامية</p>
+                <div class="home-hero-actions">
+                    <button id="homeStartTrainingBtn" type="button" class="home-btn home-btn-primary">ابدأ التدريب</button>
+                    <button id="homeLearnMoreBtn" type="button" class="home-btn home-btn-secondary">تعرف على المنصة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== PORTAIL D'ACCUEIL ==================== -->
-    <section id="portalScreen" class="transition-all duration-500">
+    <section id="portalScreen" class="hidden transition-all duration-500">
         <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 animate-float-in">
             <div class="flex items-center gap-3">
                 <i class="fas fa-landmark text-3xl text-[#B8860B]"></i>

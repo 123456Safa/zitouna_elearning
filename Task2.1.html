@@ -3697,8 +3697,177 @@
 
 <main class="max-w-[1440px] mx-auto relative z-10">
 
+    <!-- ==================== PAGE D'ACCUEIL (HOME) ==================== -->
+    <style>
+/* ---------- HOME PAGE ---------- */
+#homePageScreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    z-index: 30;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.home-nav-bar {
+    flex: 0 0 auto;
+    background: #154A22;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.9rem 1.75rem;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+}
+.home-nav-links {
+    display: flex;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+}
+.home-nav-link {
+    color: #FFFCF3;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+.home-nav-logo {
+    height: 28px;
+    width: auto;
+    opacity: 0.95;
+}
+.home-hero-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.home-bg-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(21, 74, 34, 0.55);
+    color: #FFFCF3;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    cursor: pointer;
+    z-index: 3;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.home-bg-arrow:hover { background: rgba(21, 74, 34, 0.85); transform: translateY(-50%) scale(1.08); }
+.home-bg-arrow-prev { left: 1.25rem; }
+.home-bg-arrow-next { right: 1.25rem; }
+.home-bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 2.2s ease-in-out;
+}
+.home-bg-layer.active { opacity: 1; }
+.home-bg-1 { background-image: url('images/home-sunset.jpeg'); }
+.home-bg-2 { background-image: url('images/home-building.jpeg'); }
+.home-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #FFFCF3;
+    padding: 3rem 1.5rem;
+    max-width: 720px;
+    transform: translateY(-6vh);
+}
+.home-hero-logo {
+    width: 380px;
+    margin: 1.5rem auto -1.5rem;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
+}
+.home-hero-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 2.5rem;
+}
+.home-hero-title span { color: #FFFFFF; }
+.home-hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin-bottom: 0.5rem;
+    color: #FFFFFF;
+}
+.home-hero-tagline {
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    margin-bottom: 2rem;
+}
+.home-hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.home-btn {
+    padding: 0.85rem 2rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.home-btn-primary { background: #FFFCF3; color: #154A22; }
+.home-btn-secondary { background: #154A22; color: #FFFCF3; border: 1.5px solid rgba(255, 255, 255, 0.4); }
+.home-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.4); }
+
+@media (max-width: 640px) {
+    .home-nav-links { gap: 0.9rem; font-size: 0.8rem; }
+    .home-hero-title { font-size: 1.9rem; margin-bottom: 1.5rem; }
+    .home-hero-content { transform: translateY(-3vh); }
+    .home-hero-logo { width: 240px; }
+    .home-bg-arrow { width: 36px; height: 36px; font-size: 0.9rem; }
+    .home-bg-arrow-prev { left: 0.6rem; }
+    .home-bg-arrow-next { right: 0.6rem; }
+}
+</style>
+    <section id="homePageScreen">
+        <div class="home-nav-bar">
+            <img src="images/logo.png" alt="Tanwir" class="home-nav-logo">
+            <div class="home-nav-links">
+                <span class="home-nav-link">الاستقبال</span>
+                <span class="home-nav-link">التدريب</span>
+                <span class="home-nav-link">التلاخيص</span>
+                <span class="home-nav-link">الاختبارات</span>
+                <span class="home-nav-link">المقاطع</span>
+            </div>
+        </div>
+        <div class="home-hero-body">
+            <div class="home-bg-layer home-bg-1 active"></div>
+            <div class="home-bg-layer home-bg-2"></div>
+            <button id="homeBgPrevBtn" type="button" class="home-bg-arrow home-bg-arrow-prev" aria-label="الصورة السابقة"><i class="fas fa-chevron-left"></i></button>
+            <button id="homeBgNextBtn" type="button" class="home-bg-arrow home-bg-arrow-next" aria-label="الصورة التالية"><i class="fas fa-chevron-right"></i></button>
+            <div class="home-hero-content">
+                <img src="images/logo_tanwir.png" alt="Tanwir" class="home-hero-logo">
+                <h1 class="home-hero-title">أهلاً بك في <span>Tanwir</span></h1>
+                <p class="home-hero-subtitle">منصتك التدريبية لاكتساب أساسيات المالية الإسلامية بأسلوب تفاعلي مبسّط</p>
+                <p class="home-hero-tagline">الدورة التدريبية التي تُضيء معارفك في المالية الإسلامية</p>
+                <div class="home-hero-actions">
+                    <button id="homeStartTrainingBtn" type="button" class="home-btn home-btn-primary">ابدأ التدريب</button>
+                    <button id="homeLearnMoreBtn" type="button" class="home-btn home-btn-secondary">تعرف على المنصة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== PORTAIL D'ACCUEIL ==================== -->
-    <section id="portalScreen" class="transition-all duration-500">
+    <section id="portalScreen" class="hidden transition-all duration-500">
         <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4 animate-float-in">
             <div class="flex items-center gap-3">
                 <i class="fas fa-landmark text-3xl text-[#B8860B]"></i>
@@ -8865,7 +9034,7 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
     // ==========================================
     // RÉFÉRENCES DOM
     // ==========================================
-    let portal, moduleEntranceScreen, moduleRibaTrainingScreen, transitionMoneyExchangeScreen;
+    let homePageScreen, portal, moduleEntranceScreen, moduleRibaTrainingScreen, transitionMoneyExchangeScreen;
     let dashboardScreen1, dashboardScreen2, moduleGhararTrainingScreen;
     let topicDifferenceScreen, topicShariaScreen, topicFaqScreen, topicRibaBeyouScreen, topicBayAlInahScreen;
     let quizModalUnit1, quizModalUnit2, quizModalGharar;
@@ -8875,6 +9044,7 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
     let scenariosModule;
 
     function cacheDomReferences() {
+        homePageScreen = document.getElementById('homePageScreen');
         portal = document.getElementById('portalScreen');
         moduleEntranceScreen = document.getElementById('moduleEntranceScreen');
         moduleRibaTrainingScreen = document.getElementById('moduleRibaTrainingScreen');
@@ -8906,7 +9076,7 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
     }
 
     function hideAllScreens() {
-        const screens = ['portalScreen', 'moduleEntranceScreen', 'moduleRibaTrainingScreen', 'transitionMoneyExchangeScreen', 'dashboardScreen1', 'dashboardScreen2', 'moduleGhararTrainingScreen', 'topicDifferenceScreen', 'topicShariaScreen', 'topicFaqScreen', 'topicRibaBeyouScreen', 'topicBayAlInahScreen', 'quizModalUnit1', 'quizModalUnit2', 'quizModalGharar', 'ribaDefModal', 'ribaTypesModal', 'ribaNaseeahModal', 'ghararDefModal', 'ghararTypesModal', 'ghararMeaningModal', 'insuranceWarningModal', 'faqModal', 'lightboxOverlay', 'illaExplanationModal', 'loanModal', 'exchangeModal', 'scenariosModule'];
+        const screens = ['homePageScreen', 'portalScreen', 'moduleEntranceScreen', 'moduleRibaTrainingScreen', 'transitionMoneyExchangeScreen', 'dashboardScreen1', 'dashboardScreen2', 'moduleGhararTrainingScreen', 'topicDifferenceScreen', 'topicShariaScreen', 'topicFaqScreen', 'topicRibaBeyouScreen', 'topicBayAlInahScreen', 'quizModalUnit1', 'quizModalUnit2', 'quizModalGharar', 'ribaDefModal', 'ribaTypesModal', 'ribaNaseeahModal', 'ghararDefModal', 'ghararTypesModal', 'ghararMeaningModal', 'insuranceWarningModal', 'faqModal', 'lightboxOverlay', 'illaExplanationModal', 'loanModal', 'exchangeModal', 'scenariosModule'];
         screens.forEach(id => { const el = document.getElementById(id); if(el) el.classList.add('hidden'); });
         document.body.style.overflow = '';
     }
@@ -8916,6 +9086,7 @@ max-w-6xl w-full mx-4"> <!-- ===================== MODALE POUR LA SHUBHA =======
     // ==========================================
     // NAVIGATION PRINCIPALE
     // ==========================================
+    function showHomePage() { hideAllScreens(); if(homePageScreen) homePageScreen.classList.remove('hidden'); scrollToTop(); }
     function showPortal() { hideAllScreens(); if(portal) portal.classList.remove('hidden'); currentCarouselIndex = 0; updateCarousel(); scrollToTop(); }
     function showDashboard1() { hideAllScreens(); if(dashboardScreen1) dashboardScreen1.classList.remove('hidden'); scrollToTop(); }
     function showDashboard2() { hideAllScreens(); if(dashboardScreen2) dashboardScreen2.classList.remove('hidden'); scrollToTop(); }
@@ -9290,6 +9461,22 @@ if (percent >= 100) {
     function launchConfetti() { const canvas = document.getElementById('confettiCanvas'); if(!canvas) return; const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; canvas.classList.remove('hidden'); const particles = []; const colors = ['#D4AF37','#10b981','#3b82f6','#8b5cf6','#ef4444','#f59e0b','#ec4899']; for (let i = 0; i < 100; i++) particles.push({ x: Math.random()*canvas.width, y: -20, w: Math.random()*8+4, h: Math.random()*6+3, color: colors[Math.floor(Math.random()*colors.length)], vx: (Math.random()-0.5)*5, vy: Math.random()*3+2, rot: Math.random()*360, rv: (Math.random()-0.5)*10 }); let frame = 0; function anim() { ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.rot += p.rv; p.vy += 0.06; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); }); frame++; if (frame < 90) requestAnimationFrame(anim); else canvas.classList.add('hidden'); } anim(); }
 
     // ==========================================
+    // PAGE D'ACCUEIL - FONDU ENCHAINÉ DES ARRIERE-PLANS
+    // ==========================================
+    let homeBgLayers = [], homeBgIndex = 0;
+    function setHomeBgIndex(newIndex) {
+        if (!homeBgLayers.length) return;
+        homeBgLayers[homeBgIndex].classList.remove('active');
+        homeBgIndex = (newIndex + homeBgLayers.length) % homeBgLayers.length;
+        homeBgLayers[homeBgIndex].classList.add('active');
+    }
+    function initHomeBg() {
+        homeBgLayers = Array.from(document.querySelectorAll('#homePageScreen .home-bg-layer'));
+    }
+    function homeBgNext() { setHomeBgIndex(homeBgIndex + 1); }
+    function homeBgPrev() { setHomeBgIndex(homeBgIndex - 1); }
+
+    // ==========================================
     // FAQ
     // ==========================================
     function reattachFaqEvents() { document.querySelectorAll('.faq-question-trigger').forEach(t => { t.removeEventListener('click', handleFaq); t.addEventListener('click', handleFaq); }); }
@@ -9300,6 +9487,8 @@ if (percent >= 100) {
     // ==========================================
     function initEventListeners() {
         function $(id, ev, fn) { const el = document.getElementById(id); if(el) el.addEventListener(ev, fn); }
+        $('homeStartTrainingBtn', 'click', showPortal); $('homeLearnMoreBtn', 'click', showPortal);
+        $('homeBgPrevBtn', 'click', homeBgPrev); $('homeBgNextBtn', 'click', homeBgNext);
         $('moduleEntranceBtn', 'click', showModuleEntrance); $('modulePrinciplesBtn', 'click', showDashboard2);
         $('scenariosBtn', 'click', showScenariosModule); $('backFromScenariosBtn', 'click', showDashboard2);
         $('backFromModuleBtn', 'click', showPortal); $('backToPortalFromDashboard1Btn', 'click', showPortal);
@@ -9398,6 +9587,7 @@ if (percent >= 100) {
     // ==========================================
     cacheDomReferences();
     initEventListeners();
+    initHomeBg();
     reattachFaqEvents();
     reattachEvidenceTabs();
     reattachTransitionChoice();
