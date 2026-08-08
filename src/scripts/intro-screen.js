@@ -32,5 +32,4 @@
         }
 
         setTimeout(dismissIntro, 3900);
-        introEl.addEventListener('click', dismissIntro);
     })();
